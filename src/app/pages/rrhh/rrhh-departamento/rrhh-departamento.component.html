@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <h2>Crear Departamento</h2>
+  <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nombre">Nombre del Departamento</label>
+      <input 
+        type="text" 
+        id="nombre" 
+        class="form-control" 
+        formControlName="nombre" 
+        [ngClass]="{ 'is-invalid': departmentForm.get('nombre')?.invalid && departmentForm.get('nombre')?.touched }" 
+      />
+      <div *ngIf="departmentForm.get('nombre')?.invalid && departmentForm.get('nombre')?.touched" class="invalid-feedback">
+        <div *ngIf="departmentForm.get('nombre')?.errors?.['required']">El nombre es obligatorio.</div>
+        <div *ngIf="departmentForm.get('nombre')?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea 
+        id="descripcion" 
+        class="form-control" 
+        formControlName="descripcion" 
+        [ngClass]="{ 'is-invalid': departmentForm.get('descripcion')?.invalid && departmentForm.get('descripcion')?.touched }">
+      </textarea>
+      <div *ngIf="departmentForm.get('descripcion')?.invalid && departmentForm.get('descripcion')?.touched" class="invalid-feedback">
+        <div *ngIf="departmentForm.get('descripcion')?.errors?.['required']">La descripción es obligatoria.</div>
+        <div *ngIf="departmentForm.get('descripcion')?.errors?.['minlength']">La descripción debe tener al menos 5 caracteres.</div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="departmentForm.invalid">Crear</button>
+  </form>
+</div>
